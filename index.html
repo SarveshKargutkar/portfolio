@@ -1,0 +1,2084 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sarvesh Kargutkar — Software Engineer</title>
+    <meta
+      name="description"
+      content="Sarvesh Kargutkar — Senior Software Developer building real-time IoT platforms with Angular, TypeScript and Node.js."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --void: #070a12;
+        --panel: #0d1320;
+        --panel-2: #111a2a;
+        --line: #1d2a3e;
+        --line-soft: #151f2f;
+        --signal: #4ef2c6;
+        --amber: #ffb020;
+        --ion: #7c5cff;
+        --ink: #e8eff9;
+        --mute: #7789a0;
+        --dim: #4a5a72;
+        --display: "Chakra Petch", system-ui, sans-serif;
+        --body: "IBM Plex Sans", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        --shell: min(1180px, 100% - 2.5rem);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--void);
+        color: var(--ink);
+        font-family: var(--body);
+        font-weight: 300;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(
+            900px 500px at 78% -8%,
+            rgba(124, 92, 255, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 420px at 4% 12%,
+            rgba(78, 242, 198, 0.08),
+            transparent 65%
+          ),
+          linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0/100% 88px,
+          linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0/88px
+            100%;
+        opacity: 0.5;
+        mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 96%);
+      }
+      .shell {
+        width: var(--shell);
+        margin-inline: auto;
+        position: relative;
+        z-index: 1;
+      }
+      a {
+        color: inherit;
+      }
+      ::selection {
+        background: var(--signal);
+        color: #04140f;
+      }
+      :focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      /* ---------- rail ---------- */
+      .rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background: rgba(7, 10, 18, 0.78);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .rail-in {
+        width: var(--shell);
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        height: 58px;
+      }
+      .mark {
+        font-family: var(--display);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        font-size: 0.92rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .mark span {
+        color: var(--signal);
+      }
+      .rail nav {
+        margin-left: auto;
+        display: flex;
+        gap: 1.6rem;
+      }
+      .rail nav a {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+        text-decoration: none;
+        padding: 0.35rem 0;
+        position: relative;
+        transition: color 0.2s;
+      }
+      .rail nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: 0;
+        height: 1px;
+        background: var(--signal);
+        transition: right 0.3s;
+      }
+      .rail nav a:hover,
+      .rail nav a[data-active="1"] {
+        color: var(--ink);
+      }
+      .rail nav a[data-active="1"]::after {
+        right: 0;
+      }
+      .live {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--dim);
+        letter-spacing: 0.08em;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--signal);
+        box-shadow: 0 0 0 0 rgba(78, 242, 198, 0.5);
+        animation: ping 2.4s infinite;
+      }
+      @keyframes ping {
+        0% {
+          box-shadow: 0 0 0 0 rgba(78, 242, 198, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 7px rgba(78, 242, 198, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(78, 242, 198, 0);
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 8.5rem 0 4.5rem;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+        align-items: center;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--signal);
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin: 0 0 1.6rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: var(--signal);
+      }
+      h1 {
+        font-family: var(--display);
+        font-weight: 700;
+        margin: 0;
+        line-height: 0.94;
+        font-size: clamp(2.9rem, 7.4vw, 5.1rem);
+        letter-spacing: -0.015em;
+        text-transform: uppercase;
+      }
+      h1 .l2 {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--dim);
+      }
+      .thesis {
+        font-size: 1.08rem;
+        color: var(--mute);
+        max-width: 44ch;
+        margin: 1.7rem 0 0;
+      }
+      .thesis b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 2.4rem;
+      }
+      .btn {
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.5rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.22s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .btn:hover {
+        border-color: var(--signal);
+        color: var(--signal);
+        transform: translateY(-2px);
+      }
+      .btn.solid {
+        background: var(--signal);
+        color: #04140f;
+        border-color: var(--signal);
+        font-weight: 500;
+      }
+      .btn.solid:hover {
+        background: #7bf7d6;
+        color: #04140f;
+        border-color: #7bf7d6;
+      }
+
+      /* console */
+      .console {
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, var(--panel), #0a101b);
+        position: relative;
+      }
+      .console-top {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .console-top .t {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--dim);
+        letter-spacing: 0.1em;
+      }
+      .console-top .t.r {
+        margin-left: auto;
+        color: var(--amber);
+      }
+      .avatar-wrap {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        padding: 1.1rem 0.9rem;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .avatar {
+        width: 66px;
+        height: 66px;
+        flex: 0 0 66px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--signal);
+        letter-spacing: 0.06em;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .avatar::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 1px solid rgba(78, 242, 198, 0.28);
+      }
+      .who h2 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: 1rem;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+      .who p {
+        margin: 0.2rem 0 0;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--mute);
+        letter-spacing: 0.04em;
+      }
+      canvas#scope {
+        display: block;
+        width: 100%;
+        height: 132px;
+      }
+      .feed {
+        border-top: 1px solid var(--line-soft);
+        padding: 0.7rem 0.9rem 1rem;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        line-height: 1.85;
+        color: var(--dim);
+        height: 112px;
+        overflow: hidden;
+      }
+      .feed div {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .feed .k {
+        color: var(--signal);
+      }
+      .feed .v {
+        color: var(--mute);
+      }
+
+      /* ---------- ticker ---------- */
+      .ticker {
+        border-block: 1px solid var(--line-soft);
+        overflow: hidden;
+        padding: 0.85rem 0;
+        margin-top: 2rem;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 2.6rem;
+        width: max-content;
+        animation: slide 42s linear infinite;
+      }
+      .ticker span {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      .ticker span::before {
+        content: "◇ ";
+        color: var(--ion);
+      }
+      @keyframes slide {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- sections ---------- */
+      section {
+        padding: 5.5rem 0;
+        position: relative;
+        z-index: 1;
+      }
+      .head {
+        display: flex;
+        align-items: baseline;
+        gap: 1.2rem;
+        border-bottom: 1px solid var(--line-soft);
+        padding-bottom: 1rem;
+        margin-bottom: 2.8rem;
+        flex-wrap: wrap;
+      }
+      .head h3 {
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin: 0;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .head .idx {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--signal);
+        letter-spacing: 0.16em;
+      }
+      .head .note {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--dim);
+        letter-spacing: 0.1em;
+      }
+
+      /* work */
+      .role {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 2rem;
+        padding: 1.9rem 0;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .role:last-child {
+        border-bottom: 0;
+      }
+      .role .when {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--dim);
+        letter-spacing: 0.06em;
+      }
+      .role .when b {
+        display: block;
+        color: var(--amber);
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+      }
+      .role h4 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: 1.16rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .role .org {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--signal);
+        margin: 0.35rem 0 0.9rem;
+        letter-spacing: 0.06em;
+      }
+      .role ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .role li {
+        position: relative;
+        padding-left: 1.15rem;
+        color: var(--mute);
+        font-size: 0.96rem;
+      }
+      .role li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        background: var(--line);
+        border: 1px solid var(--dim);
+        transform: rotate(45deg);
+      }
+
+      /* case study */
+      .cs-intro {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 2.5rem;
+        align-items: start;
+        margin-bottom: 3.6rem;
+      }
+      .cs-lede {
+        margin: 0;
+        font-size: 1.12rem;
+        color: var(--mute);
+        max-width: 62ch;
+      }
+      .cs-meta {
+        display: grid;
+        gap: 0.9rem;
+        border-left: 1px solid var(--line);
+        padding-left: 1.4rem;
+      }
+      .cs-meta span {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .cs-meta b {
+        font-family: var(--display);
+        font-size: 0.98rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .cs-h {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin: 0 0 0.6rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .cs-h::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line-soft);
+      }
+      .cs-sub {
+        margin: 0 0 1.8rem;
+        color: var(--mute);
+        max-width: 60ch;
+        font-size: 0.98rem;
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        margin-bottom: 4rem;
+        border: 1px solid var(--line-soft);
+      }
+      .stage {
+        padding: 1.4rem 1.2rem;
+        border-right: 1px solid var(--line-soft);
+        position: relative;
+        background: linear-gradient(180deg, var(--panel), #090e18);
+        transition: 0.25s;
+      }
+      .stage:last-child {
+        border-right: 0;
+      }
+      .stage::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--signal),
+          transparent
+        );
+        opacity: 0.18;
+        transition: opacity 0.25s;
+      }
+      .stage:hover {
+        background: var(--panel-2);
+      }
+      .stage:hover::after {
+        opacity: 0.9;
+      }
+      .stage .sn {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--signal);
+        display: block;
+        margin-bottom: 0.7rem;
+      }
+      .stage b {
+        font-family: var(--display);
+        font-size: 0.96rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.02em;
+      }
+      .stage p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--mute);
+        line-height: 1.55;
+      }
+
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.1rem;
+        margin-bottom: 4rem;
+      }
+      .note-card {
+        border: 1px solid var(--line-soft);
+        border-top: 2px solid var(--ion);
+        background: var(--panel);
+        padding: 1.6rem;
+      }
+      .note-card .tagline {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .note-card h5 {
+        font-family: var(--display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0.6rem 0 0.9rem;
+        letter-spacing: 0.01em;
+        line-height: 1.25;
+      }
+      .note-card p {
+        margin: 0 0 0.8rem;
+        color: var(--mute);
+        font-size: 0.92rem;
+      }
+      .note-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .aside-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        color: var(--dim);
+        opacity: 0.45;
+        transition:
+          opacity 0.25s,
+          color 0.25s;
+      }
+      .aside-link img {
+        border-radius: 50%;
+        display: block;
+        filter: grayscale(1);
+        transition: filter 0.25s;
+      }
+      .aside-link:hover {
+        opacity: 1;
+        color: var(--mute);
+      }
+      .aside-link:hover img {
+        filter: none;
+      }
+
+      /* projects */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 1.1rem;
+      }
+      .card {
+        border: 1px solid var(--line-soft);
+        background: linear-gradient(180deg, var(--panel), #090e18);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        position: relative;
+        transition: 0.25s;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: 26px;
+        height: 1px;
+        background: var(--signal);
+        opacity: 0;
+        transition: 0.25s;
+      }
+      .card:hover {
+        border-color: var(--line);
+        transform: translateY(-3px);
+      }
+      .card:hover::before {
+        opacity: 1;
+        width: 56px;
+      }
+      .card .yr {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--dim);
+        letter-spacing: 0.12em;
+      }
+      .card h4 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: 1.12rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .card p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.93rem;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: auto;
+        padding-top: 0.5rem;
+      }
+      .tag {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        color: var(--mute);
+        border: 1px solid var(--line-soft);
+        padding: 0.22rem 0.5rem;
+      }
+      .card-foot {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding-top: 0.3rem;
+      }
+      .card-foot a {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--signal);
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .card-foot a:hover {
+        text-decoration: underline;
+      }
+      .card-foot button {
+        margin-left: auto;
+        background: none;
+        border: 0;
+        color: var(--dim);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        cursor: pointer;
+        letter-spacing: 0.08em;
+      }
+      .card-foot button:hover {
+        color: var(--amber);
+      }
+      .card.add {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        border-style: dashed;
+        border-color: var(--line);
+        min-height: 190px;
+        gap: 0.5rem;
+        color: var(--mute);
+        font: inherit;
+        width: 100%;
+      }
+      .card.add:hover {
+        border-color: var(--signal);
+        color: var(--signal);
+      }
+      .card.add .plus {
+        font-family: var(--display);
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+      .card.add small {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* skills */
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.6rem 2.4rem;
+      }
+      .skill-grid h5 {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin: 0 0 0.9rem;
+        font-weight: 500;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .chip {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--mute);
+        border: 1px solid var(--line-soft);
+        padding: 0.35rem 0.6rem;
+        transition: 0.2s;
+      }
+      .chip:hover {
+        border-color: var(--signal);
+        color: var(--ink);
+      }
+
+      /* facts */
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.1rem;
+        margin-top: 2.6rem;
+      }
+      .fact {
+        border: 1px solid var(--line-soft);
+        padding: 1.25rem;
+        background: var(--panel);
+      }
+      .fact b {
+        display: block;
+        font-family: var(--display);
+        font-size: 0.98rem;
+        letter-spacing: 0.02em;
+        margin-bottom: 0.35rem;
+      }
+      .fact span {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--dim);
+        letter-spacing: 0.06em;
+        display: block;
+        margin-bottom: 0.55rem;
+      }
+      .fact p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+
+      /* contact */
+      .contact {
+        border: 1px solid var(--line);
+        background: linear-gradient(140deg, var(--panel-2), #080d16);
+        padding: clamp(2rem, 5vw, 3.4rem);
+        display: grid;
+        gap: 1.6rem;
+      }
+      .contact h3 {
+        font-family: var(--display);
+        font-size: clamp(1.8rem, 4.4vw, 2.9rem);
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        line-height: 1.05;
+      }
+      .contact p {
+        margin: 0;
+        color: var(--mute);
+        max-width: 48ch;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+      footer {
+        border-top: 1px solid var(--line-soft);
+        padding: 1.6rem 0 2.4rem;
+        margin-top: 4rem;
+      }
+      .foot-in {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--dim);
+        letter-spacing: 0.08em;
+      }
+
+      /* ---------- editor panel ---------- */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 7, 13, 0.72);
+        backdrop-filter: blur(3px);
+        z-index: 50;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+      }
+      .scrim[data-open="1"] {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .sheet {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(430px, 100%);
+        z-index: 51;
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        transform: translateX(102%);
+        transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .sheet[data-open="1"] {
+        transform: none;
+      }
+      .sheet-top {
+        display: flex;
+        align-items: center;
+        padding: 1.1rem 1.4rem;
+        border-bottom: 1px solid var(--line-soft);
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+        z-index: 2;
+      }
+      .sheet-top strong {
+        font-family: var(--display);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+      .sheet-top button {
+        margin-left: auto;
+        background: none;
+        border: 0;
+        color: var(--mute);
+        font-size: 1.3rem;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .sheet-top button:hover {
+        color: var(--signal);
+      }
+      .field {
+        display: grid;
+        gap: 0.4rem;
+        padding: 0 1.4rem;
+        margin-top: 1.15rem;
+      }
+      .field label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .field input,
+      .field textarea {
+        background: #0a101b;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        padding: 0.7rem 0.8rem;
+        font-family: var(--body);
+        font-size: 0.92rem;
+        width: 100%;
+        border-radius: 0;
+      }
+      .field textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--signal);
+      }
+      .field .hint {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        color: var(--dim);
+      }
+      .sheet-actions {
+        padding: 1.5rem 1.4rem 2rem;
+        display: grid;
+        gap: 0.7rem;
+      }
+      .sheet-actions .row {
+        display: flex;
+        gap: 0.7rem;
+      }
+      .sheet-actions .row .btn {
+        flex: 1;
+        justify-content: center;
+      }
+      .status {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--amber);
+        letter-spacing: 0.06em;
+        padding: 0 1.4rem;
+        min-height: 1.2em;
+      }
+
+      /* reveal */
+      .rev {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .rev.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 2.4rem;
+        }
+        .hero {
+          padding-top: 6.5rem;
+        }
+        .role {
+          grid-template-columns: 1fr;
+          gap: 0.9rem;
+        }
+        .rail nav {
+          display: none;
+        }
+        .cs-intro {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+        }
+        .cs-meta {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          padding: 1.2rem 0 0;
+          grid-template-columns: repeat(3, 1fr);
+          display: grid;
+        }
+        .pipeline {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stage {
+          border-bottom: 1px solid var(--line-soft);
+        }
+        .stage:nth-child(2n) {
+          border-right: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          --shell: min(1180px, 100% - 1.6rem);
+        }
+        .live span {
+          display: none;
+        }
+        section {
+          padding: 4rem 0;
+        }
+        .pipeline {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          border-right: 0;
+        }
+        .cs-meta {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+        .rev {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rail">
+      <div class="rail-in">
+        <a class="mark" href="#top">SARVESH<span>.</span>KARGUTKAR</a>
+        <nav>
+          <a href="#work">Work</a>
+          <a href="#eazyiot">EazyIoT</a>
+          <a href="#projects">Projects</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="live">
+          <i class="dot"></i><span id="clock">--:--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="shell hero-grid">
+          <div>
+            <p class="eyebrow">Senior Software Developer · UtopiaTech</p>
+            <h1>
+              <span id="nm1">SARVESH</span
+              ><span class="l2" id="nm2">KARGUTKAR</span>
+            </h1>
+            <p class="thesis">
+              I build the layer between <b>hardware and humans</b> — real-time
+              IoT platforms in Angular, TypeScript and Node.js, where thousands
+              of devices report in and the dashboard has to stay honest.
+            </p>
+            <div class="cta-row">
+              <a class="btn solid" href="#eazyiot">See the work</a>
+              <a
+                class="btn"
+                href="Sarvesh_Kargutkar_Resume.pdf"
+                download
+                id="cvTop"
+                >Resume ↓</a
+              >
+              <a class="btn" href="#contact">Get in touch</a>
+            </div>
+          </div>
+
+          <div class="console rev">
+            <div class="console-top">
+              <span class="t">eazyiot · telemetry</span>
+              <span class="t r">● live</span>
+            </div>
+            <div class="avatar-wrap">
+              <div class="avatar" id="avatar">SK</div>
+              <div class="who">
+                <h2>Sarvesh Kargutkar</h2>
+                <p>Mumbai, IN · Angular / Node.js / MQTT</p>
+              </div>
+            </div>
+            <canvas
+              id="scope"
+              width="600"
+              height="132"
+              aria-hidden="true"
+            ></canvas>
+            <div class="feed" id="feed" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track" id="ticker"></div>
+        </div>
+      </div>
+
+      <!-- WORK -->
+      <section id="work">
+        <div class="shell">
+          <div class="head rev">
+            <span class="idx">01</span>
+            <h3>Experience</h3>
+            <span class="note">2017 → present</span>
+          </div>
+
+          <div class="role rev">
+            <div class="when">
+              <b>Oct 2023 — Present</b>UtopiaTech Pvt. Ltd.
+            </div>
+            <div>
+              <h4>Senior Software Developer</h4>
+              <p class="org">EazyIoT — hardware-agnostic IoT platform</p>
+              <ul>
+                <li>
+                  Led full-stack development of EazyIoT, a hardware-agnostic IoT
+                  platform built with Angular, Node.js and TypeScript.
+                </li>
+                <li>
+                  Architected and deployed scalable backend systems on AWS,
+                  integrating MQTT and EC2 for real-time device communication.
+                </li>
+                <li>
+                  Cut load times and improved responsiveness by reworking
+                  Angular component structure and caching strategy.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role rev">
+            <div class="when">
+              <b>Sep 2022 — Oct 2023</b>UtopiaTech Pvt. Ltd.
+            </div>
+            <div>
+              <h4>Software Developer</h4>
+              <p class="org">EazyIoT — dashboards &amp; data visualization</p>
+              <ul>
+                <li>
+                  Designed customizable drag-and-drop dashboards using
+                  Gridstack, with Google Charts and Apache ECharts for
+                  visualization.
+                </li>
+                <li>
+                  Worked across product, design and QA to keep end-to-end
+                  delivery moving without handoff gaps.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role rev">
+            <div class="when"><b>Dec 2018 — Jun 2019</b>Space Up Tech.</div>
+            <div>
+              <h4>SDE Intern</h4>
+              <p class="org">React.js · internal tooling</p>
+              <ul>
+                <li>
+                  Built frontend features for a book publishing application in
+                  React.js.
+                </li>
+                <li>
+                  Supported backend work on internal tools, plus debugging,
+                  maintenance and UI improvements.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role rev">
+            <div class="when"><b>Jun 2017 — Dec 2017</b>Gravity Techno</div>
+            <div>
+              <h4>Hardware Intern</h4>
+              <p class="org">Embedded systems · diagnostics</p>
+              <ul>
+                <li>
+                  Debugged and repaired electronic hardware modules — the
+                  grounding that still shapes how I read device data today.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASE STUDY -->
+      <section id="eazyiot">
+        <div class="shell">
+          <div class="head rev">
+            <span class="idx">02</span>
+            <h3>EazyIoT · Case study</h3>
+            <span class="note">flagship · 2022 → present</span>
+          </div>
+
+          <div class="cs-intro rev">
+            <p class="cs-lede">
+              Most IoT platforms are built for one vendor's hardware. EazyIoT is
+              built for whatever arrives next. Everything reaches the platform
+              over MQTT — but what's inside the payload never agrees: one
+              controller sends clean JSON telemetry, another emits binary frames
+              that have to be decoded byte by byte, a third sits behind a
+              gateway relaying register blocks from a panel that has never heard
+              of the internet. Same platform, same dashboards, no rewrite.
+            </p>
+            <div class="cs-meta">
+              <div><span>Role</span><b>Full-stack lead</b></div>
+              <div><span>Duration</span><b>3+ years, ongoing</b></div>
+              <div><span>Surface</span><b>Ingest → dashboard</b></div>
+            </div>
+          </div>
+
+          <h4 class="cs-h rev">The signal path</h4>
+          <p class="cs-sub rev">
+            Every reading a device sends crosses five layers before it becomes a
+            number someone acts on. Each one is where a different class of bug
+            lives.
+          </p>
+
+          <div class="pipeline rev">
+            <div class="stage">
+              <span class="sn">Ingest</span>
+              <b>MQTT</b>
+              <p>
+                One transport for every device. Topic structure carries identity
+                and direction, so routing a new device family costs nothing at
+                the edge.
+              </p>
+            </div>
+            <div class="stage">
+              <span class="sn">Parse</span>
+              <b>Per-device-type</b>
+              <p>
+                Paired in/out parsers per device type, resolved at runtime. JSON
+                payloads, binary frames and relayed register blocks go in — one
+                flat, normalized shape comes out.
+              </p>
+            </div>
+            <div class="stage">
+              <span class="sn">Store</span>
+              <b>Mongo · Influx</b>
+              <p>
+                Device state and config in MongoDB, high-frequency telemetry in
+                InfluxDB — separated so neither query pattern starves the other.
+              </p>
+            </div>
+            <div class="stage">
+              <span class="sn">Derive</span>
+              <b>Rule engine</b>
+              <p>
+                Scheduled cloud functions turning raw current and voltage into
+                runtime, uptime, faults and outage windows.
+              </p>
+            </div>
+            <div class="stage">
+              <span class="sn">Surface</span>
+              <b>Angular</b>
+              <p>
+                Drag-and-drop dashboards, per-tenant layouts, charts that stay
+                responsive with thousands of points on screen.
+              </p>
+            </div>
+          </div>
+
+          <h4 class="cs-h rev">Three problems worth writing down</h4>
+
+          <div class="notes">
+            <article class="note-card rev">
+              <span class="tagline">Protocol translation</span>
+              <h5>One transport, four dialects</h5>
+              <p>
+                Adding a device family shouldn't mean touching the core. Each
+                device type ships a key map and a parser pair, so a structured
+                telemetry payload, a binary frame and a gateway-relayed register
+                block all land in the same normalized document.
+              </p>
+              <p>
+                The hard half is the write path: turning a schedule a user drew
+                in a browser into the exact byte layout a controller expects,
+                then reconciling the acknowledgement that comes back. Config is
+                a conversation, not a POST.
+              </p>
+            </article>
+
+            <article class="note-card rev">
+              <span class="tagline">Derived metrics</span>
+              <h5>Devices report current — people ask about uptime</h5>
+              <p>
+                No device sends "this fixture was on 91% of last night." That
+                gets inferred: measured current against rated wattage tells you
+                how many lamps in a fixture are alive; relay state tells you
+                which hours even counted as operational.
+              </p>
+              <p>
+                Most of the difficulty is time. Cron jobs run in UTC containers
+                on IST infrastructure, outage windows cross midnight, and a day
+                boundary computed in the wrong zone silently shifts every report
+                by five and a half hours. The rules are resumable and day-wise
+                by design so a restart never double-counts.
+              </p>
+            </article>
+
+            <article class="note-card rev">
+              <span class="tagline">Reliability</span>
+              <h5>The bug that only appears under load</h5>
+              <p>
+                A handler that opened a fresh database client per incoming
+                message worked perfectly in testing and exhausted the server's
+                file descriptors in production. The fix was small — one pooled
+                client, a raised container limit — but finding it meant reading
+                the failure from the OS down, not the app up.
+              </p>
+              <p>
+                Deployments got the same treatment: scripted pull, build swap
+                and service recreate, so shipping is boring on purpose.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="shell">
+          <div class="head rev">
+            <span class="idx">03</span>
+            <h3>Projects</h3>
+            <span class="note" id="projCount">—</span>
+          </div>
+          <div class="proj-grid" id="projGrid"></div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack">
+        <div class="shell">
+          <div class="head rev">
+            <span class="idx">04</span>
+            <h3>Stack</h3>
+            <span class="note">what I reach for</span>
+          </div>
+          <div class="skill-grid rev" id="skillGrid"></div>
+
+          <div class="facts">
+            <div class="fact rev">
+              <span>Education</span>
+              <b>B.Tech · 2019 — 2022</b>
+              <p>St. Francis Institute of Technology, Mumbai · CGPA 9/10</p>
+            </div>
+            <div class="fact rev">
+              <span>Recognition</span>
+              <b>Tech Award ×2</b>
+              <p>
+                For leadership and on-time delivery of key IoT product
+                milestones at UtopiaTech.
+              </p>
+            </div>
+            <div class="fact rev">
+              <span>Competition</span>
+              <b>Hackathon wins</b>
+              <p>
+                Winner — UtopiaTech Hackathon and the Odoo Developer Challenge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="shell">
+          <div class="contact rev">
+            <p class="eyebrow" style="margin: 0">
+              Open to interesting problems
+            </p>
+            <h3>Let's build something<br />that reports back.</h3>
+            <p>
+              Best reached by email — I answer quickly. Happy to talk IoT
+              architecture, Angular performance, or anything that streams.
+            </p>
+            <div class="links">
+              <a
+                class="btn solid"
+                href="mailto:sckargutkar@gmail.com?subject=Hello%20Sarvesh"
+                target="_blank"
+                rel="noopener"
+                id="mailBtn"
+                >sckargutkar@gmail.com</a
+              >
+              <button class="btn" id="copyMail" type="button">
+                Copy email
+              </button>
+              <a class="btn" href="tel:+919967492089">+91 99674 92089</a>
+              <a class="btn" href="Sarvesh_Kargutkar_Resume.pdf" download
+                >Download resume ↓</a
+              >
+              <a
+                class="btn"
+                href="https://www.linkedin.com/in/sarvesh-kargutkar-a38646172"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              >
+              <a
+                class="btn"
+                href="https://github.com/SarveshKargutkar"
+                target="_blank"
+                rel="noopener"
+                id="ghLink"
+                >GitHub</a
+              >
+            </div>
+          </div>
+        </div>
+        <footer>
+          <div class="shell foot-in">
+            <span>© <span id="yr"></span> Sarvesh Kargutkar</span>
+            <a
+              class="aside-link"
+              href="https://www.instagram.com/ig.phoenixplays/"
+              target="_blank"
+              rel="noopener"
+              title="Valorant content — off the clock"
+            >
+              <img
+                src="phoenix-logo.jpg"
+                alt=""
+                width="26"
+                height="26"
+                loading="lazy"
+              />
+              <span>off the clock</span>
+            </a>
+            <span>Built in Mumbai · <span id="uptime">uptime 00:00</span></span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- PROJECT EDITOR -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Add project">
+      <div class="sheet-top">
+        <strong id="sheetTitle">Add a project</strong>
+        <button type="button" id="closeSheet" aria-label="Close">×</button>
+      </div>
+      <div class="field">
+        <label for="f-title">Project name</label>
+        <input id="f-title" placeholder="Fleet Telemetry Console" />
+      </div>
+      <div class="field">
+        <label for="f-year">Year or timeframe</label>
+        <input id="f-year" placeholder="2025" />
+      </div>
+      <div class="field">
+        <label for="f-desc">What it does</label>
+        <textarea
+          id="f-desc"
+          placeholder="One or two lines. Lead with the result, not the tech."
+        ></textarea>
+      </div>
+      <div class="field">
+        <label for="f-tags">Tech used</label>
+        <input id="f-tags" placeholder="Angular, Node.js, MongoDB" />
+        <span class="hint">Separate with commas</span>
+      </div>
+      <div class="field">
+        <label for="f-link">Link</label>
+        <input id="f-link" placeholder="https://github.com/..." />
+        <span class="hint">Optional — repo, demo, or case study</span>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn solid" id="saveProj" style="justify-content: center">
+          Save project
+        </button>
+        <div class="row">
+          <button class="btn" id="exportProj">Export JSON</button>
+          <button class="btn" id="importProj">Import JSON</button>
+        </div>
+      </div>
+      <p class="status" id="status"></p>
+      <input type="file" id="fileIn" accept="application/json" hidden />
+    </aside>
+
+    <script>
+      /* ============================================================
+   1. YOUR PHOTO — paste an image URL or a local file name here.
+      e.g. "sarvesh.jpg" (next to this file) or a hosted URL.
+      Leave empty to keep the "SK" monogram.
+   ============================================================ */
+      const PHOTO_URL = "";
+
+      /* GitHub profile URL — update this once and it links everywhere */
+      const GITHUB_URL = "https://github.com/";
+
+      /* ============================================================
+   2. YOUR PROJECTS — this is the permanent list.
+      Anything you add in the browser can be exported and pasted
+      back in here so it ships with the site.
+   ============================================================ */
+      const SEED_PROJECTS = [
+        {
+          id: "p3",
+          title: "Animation Studio",
+          year: "Phoenix Hub",
+          desc: "A browser-based animation editor — three panels, a keyframe timeline and layered shapes, text, images and audio. Handles onion skinning, snapping and auto-keying, then bakes sound into a video export or drops out to GIF, PNG and SVG.",
+          tags: ["JavaScript", "Canvas", "Timeline UI", "Media export"],
+          link: "https://phoenix.kargutkar.in/studio.html",
+        },
+        {
+          id: "p4",
+          title: "The Unfolding Battle",
+          year: "Phoenix Hub",
+          desc: "A hand-drawn card duel with a campaign against the computer and a local two-player mode. Players pick a hero and passive, commit cards to three slots, then reveal slot by slot to out-power the opponent.",
+          tags: ["JavaScript", "Game logic", "AI opponent", "Canvas"],
+          link: "https://phoenix.kargutkar.in/game.html",
+        },
+        {
+          id: "p5",
+          title: "Trip Expense Share Calculator",
+          year: "Phoenix Hub",
+          desc: "Logs who paid for whom on a group trip, splits each expense across only the people it covered, then reduces the whole tangle of balances into the fewest possible payments — so nobody sends money back and forth.",
+          tags: ["JavaScript", "Debt simplification", "Responsive UI"],
+          link: "https://phoenix.kargutkar.in/calculator.html",
+        },
+        {
+          id: "p1",
+          title: "Human Emotion Detection",
+          year: "Academic project",
+          desc: "Real-time emotion recognition with CNNs trained on FER datasets — OpenCV handles live capture and facial feature extraction, hitting ~87% accuracy across seven emotion classes. A Flask interface visualizes detections as they happen.",
+          tags: ["Python", "OpenCV", "TensorFlow", "Flask", "CNN"],
+          link: "",
+        },
+        {
+          id: "p2",
+          title: "Scholarship Quiz Platform",
+          year: "Coaching institute",
+          desc: "A quiz-based scholarship platform for 10th and 12th grade students, with an admin portal for managing tests, students and results — replacing roughly 90% of manual paper evaluation.",
+          tags: ["Angular", "Node.js", "MongoDB", "AWS EC2", "S3", "JWT"],
+          link: "",
+        },
+      ];
+
+      const SKILLS = [
+        {
+          group: "Languages",
+          items: ["JavaScript", "TypeScript", "Python", "C++"],
+        },
+        {
+          group: "Frontend",
+          items: [
+            "Angular",
+            "React.js",
+            "Next.js",
+            "RxJS",
+            "NgRx",
+            "MUI",
+            "Tailwind",
+            "Bootstrap",
+            "HTML5",
+            "CSS",
+          ],
+        },
+        {
+          group: "Backend",
+          items: ["Node.js", "Express.js", "REST APIs", "MQTT", "Kafka"],
+        },
+        { group: "Data", items: ["MongoDB", "InfluxDB", "MySQL"] },
+        { group: "Platform", items: ["AWS", "EC2", "Docker", "Git"] },
+      ];
+
+      /* ============================================================
+   Everything below is wiring — you shouldn't need to edit it.
+   ============================================================ */
+      const $ = (s, r = document) => r.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      /* ---- photo + github ---- */
+      if (PHOTO_URL) {
+        const img = new Image();
+        img.alt = "Sarvesh Kargutkar";
+        img.src = PHOTO_URL;
+        img.onload = () => {
+          const a = $("#avatar");
+          a.textContent = "";
+          a.appendChild(img);
+        };
+      }
+      $("#ghLink").href = GITHUB_URL;
+      $("#yr").textContent = new Date().getFullYear();
+
+      /* ---- clock ---- */
+      const started = Date.now();
+      setInterval(() => {
+        const d = new Date();
+        $("#clock").textContent = d.toLocaleTimeString("en-GB", {
+          hour12: false,
+        });
+        const s = Math.floor((Date.now() - started) / 1000);
+        $("#uptime").textContent =
+          `uptime ${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }, 1000);
+
+      /* ---- ticker ---- */
+      const TICK = [
+        "Angular",
+        "TypeScript",
+        "Node.js",
+        "MQTT",
+        "NgRx",
+        "RxJS",
+        "MongoDB",
+        "InfluxDB",
+        "AWS",
+        "Docker",
+        "Kafka",
+        "Express",
+        "React",
+        "Next.js",
+        "Python",
+      ];
+      $("#ticker").innerHTML = [...TICK, ...TICK]
+        .map((t) => `<span>${t}</span>`)
+        .join("");
+
+      /* ---- name decode ---- */
+      const GLYPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%$@*";
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function decode(el, final, delay) {
+        if (reduced) {
+          el.textContent = final;
+          return;
+        }
+        let frame = 0;
+        const step = () => {
+          el.textContent = final
+            .split("")
+            .map((ch, i) =>
+              i < (frame - delay) / 2
+                ? ch
+                : GLYPH[(Math.random() * GLYPH.length) | 0],
+            )
+            .join("");
+          if ((frame - delay) / 2 < final.length) {
+            frame++;
+            requestAnimationFrame(step);
+          } else el.textContent = final;
+        };
+        step();
+      }
+      decode($("#nm1"), "SARVESH", 0);
+      decode($("#nm2"), "KARGUTKAR", 14);
+
+      /* ---- scope ---- */
+      (() => {
+        const cv = $("#scope"),
+          ctx = cv.getContext("2d");
+        let w = 0,
+          h = 0,
+          t = 0,
+          raf;
+        const resize = () => {
+          const r = cv.getBoundingClientRect(),
+            dpr = window.devicePixelRatio || 1;
+          w = r.width;
+          h = r.height;
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        const draw = () => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(29,42,62,.55)";
+          ctx.lineWidth = 1;
+          for (let x = 0; x < w; x += 34) {
+            ctx.beginPath();
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, h);
+            ctx.stroke();
+          }
+          for (let y = 0; y < h; y += 33) {
+            ctx.beginPath();
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(w, y + 0.5);
+            ctx.stroke();
+          }
+          const trace = (amp, speed, col, lw) => {
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 2) {
+              const p = (x / w) * 9 + t * speed;
+              const y =
+                h / 2 +
+                Math.sin(p) * amp * Math.sin(p * 0.33 + t * 0.4) +
+                Math.sin(p * 3.1) * amp * 0.22;
+              x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+            }
+            ctx.strokeStyle = col;
+            ctx.lineWidth = lw;
+            ctx.stroke();
+          };
+          trace(24, 0.0045, "rgba(124,92,255,.42)", 1);
+          trace(30, 0.0068, "rgba(78,242,198,.9)", 1.6);
+          t += 0.55;
+          raf = requestAnimationFrame(draw);
+        };
+        addEventListener("resize", resize);
+        resize();
+        if (reduced) {
+          t = 40;
+          draw();
+          cancelAnimationFrame(raf);
+        } else draw();
+      })();
+
+      /* ---- packet feed ---- */
+      (() => {
+        const feed = $("#feed");
+        const devices = [
+          "UT-STS-014",
+          "ILM-4G-207",
+          "FN-PANEL-03",
+          "GW-EDGE-11",
+          "UT-STS-088",
+        ];
+        const events = [
+          [
+            "telemetry",
+            () =>
+              `v=${(228 + Math.random() * 12).toFixed(1)}V i=${(2 + Math.random() * 3).toFixed(2)}A`,
+          ],
+          ["heartbeat", () => `rssi=-${(52 + Math.random() * 30) | 0}dBm`],
+          ["config", () => `r_sch slots=24 ack=ok`],
+          [
+            "state",
+            () =>
+              `relay=${Math.random() > 0.5 ? "ON" : "OFF"} pf=${(0.9 + Math.random() * 0.09).toFixed(2)}`,
+          ],
+        ];
+        const line = () => {
+          const d = devices[(Math.random() * devices.length) | 0];
+          const [k, v] = events[(Math.random() * events.length) | 0];
+          const ts = new Date().toLocaleTimeString("en-GB", { hour12: false });
+          return `<div>${ts} <span class="k">eazyiot/${d}/${k}</span> <span class="v">${v()}</span></div>`;
+        };
+        const push = () => {
+          feed.insertAdjacentHTML("afterbegin", line());
+          while (feed.children.length > 6) feed.lastElementChild.remove();
+        };
+        for (let i = 0; i < 6; i++) push();
+        if (!reduced) setInterval(push, 3200);
+      })();
+
+      /* ---- skills ---- */
+      $("#skillGrid").innerHTML = SKILLS.map(
+        (s) => `
+  <div>
+    <h5>${esc(s.group)}</h5>
+    <div class="chips">${s.items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div>
+  </div>`,
+      ).join("");
+
+      /* ---- projects ---- */
+      const KEY = "portfolio:projects";
+      let projects = SEED_PROJECTS.slice();
+      let editingId = null;
+
+      async function load() {
+        try {
+          const r = await window.storage.get(KEY);
+          if (r && r.value) {
+            const parsed = JSON.parse(r.value);
+            if (Array.isArray(parsed) && parsed.length) projects = parsed;
+          }
+        } catch (e) {
+          /* no saved copy yet — seed list stands */
+        }
+        render();
+      }
+      async function save() {
+        try {
+          await window.storage.set(KEY, JSON.stringify(projects));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function render() {
+        const grid = $("#projGrid");
+        grid.innerHTML =
+          projects
+            .map(
+              (p) => `
+    <article class="card rev in">
+      <span class="yr">${esc(p.year || "")}</span>
+      <h4>${esc(p.title)}</h4>
+      <p>${esc(p.desc || "")}</p>
+      <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-foot">
+        ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Open ↗</a>` : ""}
+        <button data-edit="${esc(p.id)}">Edit</button>
+        <button data-del="${esc(p.id)}">Remove</button>
+      </div>
+    </article>`,
+            )
+            .join("") +
+          `
+    <button class="card add rev in" id="addBtn">
+      <span class="plus">+</span>
+      <small>Add a project</small>
+    </button>`;
+        $("#projCount").textContent = `${projects.length} shipped`;
+      }
+
+      /* ---- sheet ---- */
+      const sheet = $("#sheet"),
+        scrim = $("#scrim");
+      function openSheet(p) {
+        editingId = p ? p.id : null;
+        $("#sheetTitle").textContent = p ? "Edit project" : "Add a project";
+        $("#f-title").value = p ? p.title : "";
+        $("#f-year").value = p ? p.year : "";
+        $("#f-desc").value = p ? p.desc : "";
+        $("#f-tags").value = p ? (p.tags || []).join(", ") : "";
+        $("#f-link").value = p ? p.link : "";
+        $("#status").textContent = "";
+        sheet.dataset.open = "1";
+        scrim.dataset.open = "1";
+        sheet.setAttribute("aria-hidden", "false");
+        setTimeout(() => $("#f-title").focus(), 120);
+      }
+      function closeSheet() {
+        sheet.dataset.open = "0";
+        scrim.dataset.open = "0";
+        sheet.setAttribute("aria-hidden", "true");
+      }
+      $("#closeSheet").onclick = closeSheet;
+      scrim.onclick = closeSheet;
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSheet();
+      });
+
+      document.addEventListener("click", (e) => {
+        const add = e.target.closest("#addBtn");
+        const ed = e.target.closest("[data-edit]");
+        const del = e.target.closest("[data-del]");
+        if (add) openSheet(null);
+        if (ed) openSheet(projects.find((p) => p.id === ed.dataset.edit));
+        if (del) {
+          const p = projects.find((x) => x.id === del.dataset.del);
+          if (p && confirm(`Remove "${p.title}" from your portfolio?`)) {
+            projects = projects.filter((x) => x.id !== p.id);
+            save();
+            render();
+          }
+        }
+      });
+
+      $("#saveProj").onclick = async () => {
+        const title = $("#f-title").value.trim();
+        if (!title) {
+          $("#status").textContent = "A project needs a name.";
+          $("#f-title").focus();
+          return;
+        }
+        const data = {
+          id: editingId || "p" + Date.now(),
+          title,
+          year: $("#f-year").value.trim(),
+          desc: $("#f-desc").value.trim(),
+          tags: $("#f-tags")
+            .value.split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+          link: $("#f-link").value.trim(),
+        };
+        if (editingId)
+          projects = projects.map((p) => (p.id === editingId ? data : p));
+        else projects.push(data);
+        render();
+        const ok = await save();
+        $("#status").textContent = ok
+          ? "Saved."
+          : "Saved for this session — use Export JSON to keep it.";
+        setTimeout(closeSheet, 700);
+      };
+
+      $("#exportProj").onclick = () => {
+        const blob = new Blob([JSON.stringify(projects, null, 2)], {
+          type: "application/json",
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "projects.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        $("#status").textContent =
+          "Exported projects.json — paste it into SEED_PROJECTS to ship it.";
+      };
+
+      $("#importProj").onclick = () => $("#fileIn").click();
+      $("#fileIn").onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const fr = new FileReader();
+        fr.onload = async () => {
+          try {
+            const parsed = JSON.parse(fr.result);
+            if (!Array.isArray(parsed)) throw new Error("not a list");
+            projects = parsed;
+            render();
+            await save();
+            $("#status").textContent = `Loaded ${parsed.length} projects.`;
+          } catch (err) {
+            $("#status").textContent =
+              "That file isn't a project list. Expected JSON from Export.";
+          }
+        };
+        fr.readAsText(f);
+        e.target.value = "";
+      };
+
+      /* ---- copy email ---- */
+      $("#copyMail").onclick = async (e) => {
+        const btn = e.currentTarget,
+          was = btn.textContent;
+        try {
+          await navigator.clipboard.writeText("sckargutkar@gmail.com");
+          btn.textContent = "Copied ✓";
+        } catch (err) {
+          btn.textContent = "sckargutkar@gmail.com";
+        }
+        setTimeout(() => {
+          btn.textContent = was;
+        }, 2200);
+      };
+
+      /* ---- reveal + active nav ---- */
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach(
+            (en) => en.isIntersecting && en.target.classList.add("in"),
+          ),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".rev").forEach((el) => io.observe(el));
+
+      const navLinks = [...document.querySelectorAll(".rail nav a")];
+      const spy = new IntersectionObserver(
+        (es) => {
+          es.forEach((en) => {
+            if (!en.isIntersecting) return;
+            navLinks.forEach(
+              (a) =>
+                (a.dataset.active =
+                  a.getAttribute("href") === "#" + en.target.id ? "1" : "0"),
+            );
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      ["work", "eazyiot", "projects", "stack", "contact"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+      });
+
+      load();
+    </script>
+  </body>
+</html>
