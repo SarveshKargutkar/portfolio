@@ -884,6 +884,355 @@
         letter-spacing: 0.08em;
       }
 
+      .foot-link {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        color: var(--mute);
+        cursor: pointer;
+        border-bottom: 1px dashed var(--line);
+        transition: 0.2s;
+      }
+      .foot-link:hover {
+        color: var(--signal);
+        border-bottom-color: var(--signal);
+      }
+
+      .btn.slim {
+        margin-left: auto;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+      }
+
+      /* ---------- colophon modal ---------- */
+      .modal {
+        position: relative;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        padding: 0;
+        width: min(880px, 100% - 2rem);
+        max-height: min(86vh, 900px);
+        border-radius: 0;
+        overflow: hidden;
+      }
+      .modal::backdrop {
+        background: rgba(4, 7, 13, 0.76);
+        backdrop-filter: blur(4px);
+      }
+      .modal[open] {
+        display: flex;
+        flex-direction: column;
+        animation: modalIn 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.99);
+        }
+      }
+      .modal-top {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.05rem 1.5rem;
+        border-bottom: 1px solid var(--line-soft);
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        flex: none;
+      }
+      .modal-top strong {
+        font-family: var(--display);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.92rem;
+      }
+      .modal-top .sub {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        color: var(--dim);
+        letter-spacing: 0.1em;
+      }
+      .modal-top button {
+        margin-left: auto;
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--mute);
+        width: 30px;
+        height: 30px;
+        font-size: 1.05rem;
+        line-height: 1;
+        cursor: pointer;
+        flex: none;
+      }
+      .modal-top button:hover {
+        color: var(--signal);
+        border-color: var(--signal);
+      }
+      .tabs {
+        display: flex;
+        gap: 0;
+        border-bottom: 1px solid var(--line-soft);
+        padding: 0 1.5rem;
+        flex: none;
+        overflow-x: auto;
+      }
+      .tabs button {
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        color: var(--dim);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.05rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      .tabs button:hover {
+        color: var(--ink);
+      }
+      .tabs button[data-on="1"] {
+        color: var(--signal);
+        border-bottom-color: var(--signal);
+      }
+      .modal-body {
+        overflow-y: auto;
+        padding: 1.6rem 1.5rem 2rem;
+      }
+      .pane {
+        display: none;
+      }
+      .pane[data-on="1"] {
+        display: block;
+        animation: paneIn 0.22s ease;
+      }
+      @keyframes paneIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+      }
+      .pane h6 {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin: 2rem 0 0.9rem;
+        font-weight: 400;
+      }
+      .pane h6:first-child {
+        margin-top: 0;
+      }
+      .pane p.lead {
+        margin: 0 0 1.2rem;
+        color: var(--mute);
+        font-size: 0.9rem;
+        max-width: 62ch;
+      }
+      /* swatches */
+      .sw-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 0.7rem;
+      }
+      .sw {
+        border: 1px solid var(--line);
+        background: #090e18;
+        cursor: pointer;
+        text-align: left;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        transition: 0.18s;
+      }
+      .sw:hover {
+        border-color: var(--signal);
+        transform: translateY(-2px);
+      }
+      .sw i {
+        display: block;
+        height: 52px;
+        border-bottom: 1px solid var(--line);
+      }
+      .sw .m {
+        padding: 0.55rem 0.65rem 0.7rem;
+        display: block;
+      }
+      .sw b {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        display: block;
+        text-transform: uppercase;
+      }
+      .sw code {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        color: var(--dim);
+        display: block;
+        margin-top: 0.15rem;
+      }
+      .sw small {
+        font-family: var(--body);
+        font-size: 0.7rem;
+        color: var(--mute);
+        display: block;
+        margin-top: 0.3rem;
+        line-height: 1.35;
+      }
+      /* ramp */
+      .ramp {
+        display: flex;
+        border: 1px solid var(--line);
+        margin-bottom: 0.5rem;
+      }
+      .ramp span {
+        flex: 1;
+        height: 34px;
+      }
+      /* specimen */
+      .spec {
+        border: 1px solid var(--line);
+        padding: 1.1rem 1.2rem;
+        margin-bottom: 0.7rem;
+        background: #090e18;
+      }
+      .spec .fmeta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: baseline;
+        margin-bottom: 0.7rem;
+      }
+      .spec .fmeta b {
+        font-family: var(--display);
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+      }
+      .spec .fmeta code {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        color: var(--signal);
+        letter-spacing: 0.06em;
+      }
+      .spec .fmeta em {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        color: var(--dim);
+        font-style: normal;
+        margin-left: auto;
+        letter-spacing: 0.08em;
+      }
+      .spec .samp {
+        font-size: 1.5rem;
+        line-height: 1.3;
+        margin: 0;
+      }
+      .spec .wts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 0.7rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--line-soft);
+      }
+      .spec .wts span {
+        font-size: 0.92rem;
+        color: var(--mute);
+      }
+      /* spec table */
+      .kv {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      .kv td,
+      .kv th {
+        border-bottom: 1px solid var(--line-soft);
+        padding: 0.55rem 0.7rem 0.55rem 0;
+        text-align: left;
+        vertical-align: top;
+      }
+      .kv th {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+        font-weight: 400;
+      }
+      .kv td:first-child {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--ink);
+        white-space: nowrap;
+        padding-right: 1.4rem;
+      }
+      .kv td:last-child {
+        color: var(--mute);
+      }
+      .pill {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        color: var(--signal);
+        padding: 0.18rem 0.5rem;
+      }
+      .none-note {
+        border-left: 2px solid var(--signal);
+        padding: 0.7rem 0 0.7rem 1rem;
+        margin: 0 0 1.4rem;
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .none-note b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .copied {
+        position: absolute;
+        left: 50%;
+        bottom: 1.6rem;
+        transform: translateX(-50%);
+        background: var(--signal);
+        color: #04140f;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.5rem 0.9rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        z-index: 60;
+      }
+      .copied[data-on="1"] {
+        opacity: 1;
+      }
+      @media (max-width: 640px) {
+        .modal {
+          width: 100%;
+          max-height: 92vh;
+        }
+        .modal-body {
+          padding: 1.2rem 1rem 1.6rem;
+        }
+        .tabs {
+          padding: 0 1rem;
+        }
+        .modal-top {
+          padding: 0.9rem 1rem;
+        }
+      }
+
       /* reveal */
       .rev {
         opacity: 0;
@@ -1283,6 +1632,9 @@
             <span class="idx">04</span>
             <h3>Stack</h3>
             <span class="note">what I reach for</span>
+            <button class="btn slim" type="button" data-colophon>
+              How this site is built ↗
+            </button>
           </div>
           <div class="skill-grid rev" id="skillGrid"></div>
 
@@ -1376,11 +1728,93 @@
               />
               <span>off the clock</span>
             </a>
-            <span>Built in Mumbai · <span id="uptime">uptime 00:00</span></span>
+            <span
+              >Built in Mumbai ·
+              <button type="button" class="foot-link" data-colophon>
+                colophon
+              </button>
+              · <span id="uptime">uptime 00:00</span></span
+            >
           </div>
         </footer>
       </section>
     </main>
+
+    <!-- COLOPHON -->
+    <dialog class="modal" id="colophon" aria-label="Colophon — how this site is built">
+      <div class="modal-top">
+        <div>
+          <strong>Colophon</strong>
+          <div class="sub">how this site is built</div>
+        </div>
+        <button type="button" id="closeColophon" aria-label="Close">×</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" data-tab="palette" data-on="1">Palette</button>
+        <button type="button" data-tab="type">Type</button>
+        <button type="button" data-tab="stack">Stack</button>
+        <button type="button" data-tab="motion">Motion</button>
+      </div>
+      <div class="modal-body">
+        <!-- PALETTE -->
+        <section class="pane" data-pane="palette" data-on="1">
+          <p class="lead">
+            Eleven tokens on <code>:root</code>, read live from the stylesheet —
+            so this panel can never drift from the real values. Click any
+            swatch to copy its hex.
+          </p>
+          <h6>Core tokens</h6>
+          <div class="sw-grid" id="swCore"></div>
+          <h6>Surface ramp — background to raised panel</h6>
+          <div class="ramp" id="swRamp"></div>
+          <h6>Literal hex — used outside the token system</h6>
+          <div class="sw-grid" id="swLit"></div>
+          <h6>Translucency — derived from three base colours</h6>
+          <table class="kv" id="swAlpha"></table>
+        </section>
+
+        <!-- TYPE -->
+        <section class="pane" data-pane="type">
+          <p class="lead">
+            Three families, one Google Fonts request, <code>display=swap</code>.
+            Wide tracking on mono labels and tight tracking on the display face
+            is the signature of the whole layout.
+          </p>
+          <div id="specimens"></div>
+          <h6>Scale</h6>
+          <table class="kv" id="typeScale"></table>
+        </section>
+
+        <!-- STACK -->
+        <section class="pane" data-pane="stack">
+          <p class="none-note">
+            <b>No libraries.</b> No framework, no build step, no bundler, no CSS
+            or charting library. The only external request is Google Fonts —
+            everything below is hand-written on native browser APIs, in a single
+            <code>index.html</code>.
+          </p>
+          <h6>What does the work</h6>
+          <table class="kv" id="stackTbl"></table>
+          <h6>Files</h6>
+          <table class="kv" id="filesTbl"></table>
+        </section>
+
+        <!-- MOTION -->
+        <section class="pane" data-pane="motion">
+          <p class="lead">
+            Every animation below is skipped or collapsed to
+            <code>0.01ms</code> under
+            <code>prefers-reduced-motion: reduce</code>.
+          </p>
+          <h6>Animations</h6>
+          <table class="kv" id="motionTbl"></table>
+          <h6>Layout</h6>
+          <table class="kv" id="layoutTbl"></table>
+        </section>
+      </div>
+      <!-- inside the dialog: the top layer paints above any fixed element -->
+      <div class="copied" id="copied">copied</div>
+    </dialog>
 
     <script>
       /* ============================================================
@@ -1473,6 +1907,7 @@
    Everything below is wiring — you shouldn't need to edit it.
    ============================================================ */
       const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
       const esc = (s) =>
         String(s).replace(
           /[&<>"']/g,
@@ -1561,6 +1996,88 @@
       }
       decode($("#nm1"), "SARVESH", 0);
       decode($("#nm2"), "KARGUTKAR", 14);
+
+      /* ---- hover scramble ----
+   A short wave of noise sweeps left→right and resolves behind itself,
+   so only a few characters are ever unreadable at once. Works on the
+   element's text nodes rather than its textContent, so nested markup
+   (the green dot in the wordmark, the two-tone H1) survives intact.
+   Only letters and digits scramble — punctuation and arrows hold still. */
+      (() => {
+        if (reduced) return;
+        const UP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%$@*/",
+          LO = "abcdefghijklmnopqrstuvwxyz#%$@*/",
+          NUM = "0123456789";
+        const pick = (ch) => {
+          const set = /[0-9]/.test(ch) ? NUM : /[a-z]/.test(ch) ? LO : UP;
+          return set[(Math.random() * set.length) | 0];
+        };
+        const movable = (ch) => /[a-zA-Z0-9]/.test(ch);
+
+        const SEL =
+          ".mark, .rail nav a, .btn, .eyebrow, .idx, .note, h1, h3, h4, h5, .yr, .tag, .chip, .card-foot a, .fact b, .fact span";
+
+        function scramble(el) {
+          if (el.dataset.sc === "1") return; // already running
+
+          // flatten every text node into one addressable character stream
+          const walker = document.createTreeWalker(
+            el,
+            NodeFilter.SHOW_TEXT,
+            null,
+          );
+          const nodes = [];
+          let n;
+          while ((n = walker.nextNode())) {
+            if (n.nodeValue.length) nodes.push({ node: n, text: n.nodeValue });
+          }
+          if (!nodes.length) return;
+
+          // count only scrambleable characters, so the indentation
+          // between tags never eats into the wave's travel
+          const total = nodes.reduce(
+            (a, b) => a + [...b.text].filter(movable).length,
+            0,
+          );
+          if (!total || total > 48) return;
+
+          el.dataset.sc = "1";
+          const WAVE = 4; // characters in flight at any moment
+          const dur = 260 + total * 16;
+          const t0 = performance.now();
+
+          const tick = (now) => {
+            const p = Math.min((now - t0) / dur, 1);
+            const head = p * (total + WAVE);
+            let i = 0;
+            for (const rec of nodes) {
+              rec.node.nodeValue = [...rec.text]
+                .map((ch) => {
+                  if (!movable(ch)) return ch;
+                  const at = i++;
+                  if (at > head || at < head - WAVE) return ch;
+                  return pick(ch);
+                })
+                .join("");
+            }
+            if (p < 1) requestAnimationFrame(tick);
+            else {
+              for (const rec of nodes) rec.node.nodeValue = rec.text;
+              el.dataset.sc = "0";
+            }
+          };
+          requestAnimationFrame(tick);
+        }
+
+        document.addEventListener("mouseover", (e) => {
+          const el = e.target.closest(SEL);
+          if (!el || el.dataset.sc === "1") return;
+          // crossing an inner <span> is not a fresh hover — only fire when
+          // the pointer actually arrives from outside the element
+          if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+          scramble(el);
+        });
+      })();
 
       /* ---- scope: live telemetry, one fresh sample every 10s ---- */
       (() => {
@@ -1825,6 +2342,221 @@
           .join("");
         $("#projCount").textContent = `${projects.length} shipped`;
       }
+
+      /* ---- colophon ----
+   Swatch values are read from the live stylesheet at open time, so the
+   panel can never drift out of sync with :root. */
+      (() => {
+        const dlg = $("#colophon");
+        const cs = getComputedStyle(document.documentElement);
+        const tok = (n) => cs.getPropertyValue(n).trim();
+
+        const CORE = [
+          ["--void", "Page background"],
+          ["--panel", "Panel / card surface"],
+          ["--panel-2", "Raised panel surface"],
+          ["--line", "Borders"],
+          ["--line-soft", "Dividers, background grid"],
+          ["--signal", "Primary accent — links, CTA, live trace"],
+          ["--amber", "Warning / secondary accent"],
+          ["--ion", "Violet — secondary trace, ambient glow"],
+          ["--ink", "Primary text"],
+          ["--mute", "Secondary text"],
+          ["--dim", "Tertiary text, metadata"],
+        ];
+        const RAMP = [
+          "--void",
+          "--line-soft",
+          "--panel",
+          "--panel-2",
+          "--line",
+          "--dim",
+          "--mute",
+          "--ink",
+        ];
+        const LIT = [
+          ["#04140f", "Button text", "Text on solid mint buttons"],
+          ["#7bf7d6", "Mint hover", "Solid button hover state"],
+          ["#090e18", "Card base", "Card and stage gradient base"],
+          ["#0a101b", "Console base", "Console gradient base"],
+          ["#080d16", "Contact base", "Contact panel gradient base"],
+        ];
+        const ALPHA = [
+          [
+            "Signal · 78, 242, 198",
+            "1 trace &amp; data dots · .95 stroke · .5/.45 pulse ring · .28 focus · .16 halo · .10 area fill · .08 ambient",
+          ],
+          [
+            "Ion · 124, 92, 255",
+            ".75 secondary dots · .45 secondary trace · .16 ambient radial",
+          ],
+          ["Void · 7, 10, 18", ".78 rail backdrop, over blur(14px)"],
+          ["Grid · 29, 42, 62", ".55 canvas gridlines"],
+        ];
+        const FONTS = [
+          [
+            "Chakra Petch",
+            "--display",
+            "500 · 600 · 700",
+            "Headings, wordmark, numerals",
+            "Sarvesh Kargutkar",
+          ],
+          [
+            "IBM Plex Sans",
+            "--body",
+            "300 · 400 · 500 · 600",
+            "Body copy, paragraphs, lists",
+            "Hardware and humans.",
+          ],
+          [
+            "IBM Plex Mono",
+            "--mono",
+            "400 · 500",
+            "Labels, nav, buttons, tags, telemetry",
+            "eazyiot/UT-STS-014",
+          ],
+        ];
+        const SCALE = [
+          ["h1", "clamp(2.9rem, 7.4vw, 5.1rem) · 700 · -.015em"],
+          [".contact h3", "clamp(1.8rem, 4.4vw, 2.9rem)"],
+          ["h3", "clamp(1.5rem, 3vw, 2rem)"],
+          [".thesis", "1.08rem"],
+          ["body", "1rem · 300 · line-height 1.6"],
+          ["mono labels", "0.64 – 0.76rem · tracking .08 – .24em"],
+        ];
+        const STACK = [
+          ["Telemetry chart", "Canvas 2D + requestAnimationFrame"],
+          ["Curve smoothing", "Catmull-Rom → cubic Bézier, hand-written"],
+          ["Data generation", "Mean-reverting random walk, hand-written"],
+          ["Reveals & nav spy", "IntersectionObserver ×2"],
+          ["Hover scramble", "TreeWalker over text nodes"],
+          ["Retina rendering", "window.devicePixelRatio"],
+          ["Motion preference", "matchMedia(prefers-reduced-motion)"],
+          ["Copy to clipboard", "navigator.clipboard"],
+          ["This dialog", "Native &lt;dialog&gt; element"],
+          ["Ticker & pulse", "CSS @keyframes"],
+          ["Storage", "None — no localStorage, no cookies"],
+        ];
+        const FILES = [
+          ["index.html", "The entire site — markup, CSS and JS"],
+          ["favicon.svg", "Primary icon — pulse trace mark"],
+          ["favicon.ico", "Fallback, 16 / 32 / 48"],
+          ["apple-touch-icon.png", "180 × 180"],
+          ["phoenix-logo.jpg", "Footer “off the clock” link"],
+        ];
+        const MOTION = [
+          ["ping", "2.4s infinite — live-dot pulse ring"],
+          ["slide", "42s linear infinite — tech ticker marquee"],
+          ["Name decode", "One-shot glyph scramble on load"],
+          ["Hover scramble", "4-char wave · 260ms + 16ms per character"],
+          ["Telemetry", "New sample every 10s, continuous scroll between"],
+          ["Transitions", "0.2s – 0.25s throughout"],
+        ];
+        const LAYOUT = [
+          ["Container", "min(1180px, 100% - 2.5rem)"],
+          ["Breakpoints", "920px · 640px · prefers-reduced-motion"],
+          ["Rail", "Fixed, 58px, backdrop-filter blur(14px)"],
+          ["Background", "2 radial gradients over an 88px grid, masked"],
+          ["Corners", "border-radius: 0 — hard corners everywhere"],
+        ];
+
+        const swatch = (hex, name, role) => `
+      <button class="sw" data-copy="${hex}" title="Copy ${hex}">
+        <i style="background:${hex}"></i>
+        <span class="m">
+          <b>${name.replace(/^--/, "")}</b>
+          <code>${hex}</code>
+          <small>${role}</small>
+        </span>
+      </button>`;
+        const rows = (list) =>
+          list.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+
+        let built = false;
+        function build() {
+          if (built) return;
+          built = true;
+
+          $("#swCore").innerHTML = CORE.map(([n, role]) =>
+            swatch(tok(n), n, role),
+          ).join("");
+          $("#swRamp").innerHTML = RAMP.map(
+            (n) =>
+              `<span style="background:${tok(n)}" title="${n} ${tok(n)}"></span>`,
+          ).join("");
+          $("#swLit").innerHTML = LIT.map(([hex, name, role]) =>
+            swatch(hex, name, role),
+          ).join("");
+          $("#swAlpha").innerHTML = rows(ALPHA);
+
+          $("#specimens").innerHTML = FONTS.map(
+            ([fam, token, wts, use, samp]) => `
+        <div class="spec">
+          <div class="fmeta">
+            <b style="font-family:'${fam}'">${fam}</b>
+            <code>var(${token})</code>
+            <em>${wts}</em>
+          </div>
+          <p class="samp" style="font-family:'${fam}'">${samp}</p>
+          <div class="wts" style="font-family:'${fam}'">
+            ${wts
+              .split(" · ")
+              .map((w) => `<span style="font-weight:${w}">${w}</span>`)
+              .join("")}
+          </div>
+          <small style="font-family:var(--body);font-size:.78rem;color:var(--dim);display:block;margin-top:.6rem">${use}</small>
+        </div>`,
+          ).join("");
+          $("#typeScale").innerHTML = rows(SCALE);
+          $("#stackTbl").innerHTML = rows(STACK);
+          $("#filesTbl").innerHTML = rows(FILES);
+          $("#motionTbl").innerHTML = rows(MOTION);
+          $("#layoutTbl").innerHTML = rows(LAYOUT);
+        }
+
+        /* tabs */
+        $$(".tabs button").forEach((b) => {
+          b.onclick = () => {
+            $$(".tabs button").forEach((x) => (x.dataset.on = "0"));
+            b.dataset.on = "1";
+            $$(".pane").forEach(
+              (p) => (p.dataset.on = p.dataset.pane === b.dataset.tab ? "1" : "0"),
+            );
+            $(".modal-body").scrollTop = 0;
+          };
+        });
+
+        /* open / close */
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("[data-colophon]")) {
+            build();
+            dlg.showModal();
+          }
+        });
+        $("#closeColophon").onclick = () => dlg.close();
+        // click on the backdrop (outside the panel) closes
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+
+        /* click a swatch to copy its hex */
+        const toast = $("#copied");
+        let toastT;
+        dlg.addEventListener("click", async (e) => {
+          const sw = e.target.closest("[data-copy]");
+          if (!sw) return;
+          const hex = sw.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(hex);
+            toast.textContent = `copied ${hex}`;
+          } catch (err) {
+            toast.textContent = hex;
+          }
+          toast.dataset.on = "1";
+          clearTimeout(toastT);
+          toastT = setTimeout(() => (toast.dataset.on = "0"), 1400);
+        });
+      })();
 
       /* ---- copy email ---- */
       $("#copyMail").onclick = async (e) => {
