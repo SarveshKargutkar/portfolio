@@ -8,6 +8,10 @@
       name="description"
       content="Sarvesh Kargutkar — Senior Software Developer building real-time IoT platforms with Angular, TypeScript and Node.js."
     />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#070a12" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -771,47 +775,6 @@
       .card-foot a:hover {
         text-decoration: underline;
       }
-      .card-foot button {
-        margin-left: auto;
-        background: none;
-        border: 0;
-        color: var(--dim);
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        cursor: pointer;
-        letter-spacing: 0.08em;
-      }
-      .card-foot button:hover {
-        color: var(--amber);
-      }
-      .card.add {
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        cursor: pointer;
-        border-style: dashed;
-        border-color: var(--line);
-        min-height: 190px;
-        gap: 0.5rem;
-        color: var(--mute);
-        font: inherit;
-        width: 100%;
-      }
-      .card.add:hover {
-        border-color: var(--signal);
-        color: var(--signal);
-      }
-      .card.add .plus {
-        font-family: var(--display);
-        font-size: 1.8rem;
-        line-height: 1;
-      }
-      .card.add small {
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
 
       /* skills */
       .skill-grid {
@@ -919,127 +882,6 @@
         font-size: 0.7rem;
         color: var(--dim);
         letter-spacing: 0.08em;
-      }
-
-      /* ---------- editor panel ---------- */
-      .scrim {
-        position: fixed;
-        inset: 0;
-        background: rgba(4, 7, 13, 0.72);
-        backdrop-filter: blur(3px);
-        z-index: 50;
-        opacity: 0;
-        pointer-events: none;
-        transition: 0.25s;
-      }
-      .scrim[data-open="1"] {
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .sheet {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: min(430px, 100%);
-        z-index: 51;
-        background: var(--panel);
-        border-left: 1px solid var(--line);
-        transform: translateX(102%);
-        transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-      }
-      .sheet[data-open="1"] {
-        transform: none;
-      }
-      .sheet-top {
-        display: flex;
-        align-items: center;
-        padding: 1.1rem 1.4rem;
-        border-bottom: 1px solid var(--line-soft);
-        position: sticky;
-        top: 0;
-        background: var(--panel);
-        z-index: 2;
-      }
-      .sheet-top strong {
-        font-family: var(--display);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        font-size: 0.9rem;
-      }
-      .sheet-top button {
-        margin-left: auto;
-        background: none;
-        border: 0;
-        color: var(--mute);
-        font-size: 1.3rem;
-        cursor: pointer;
-        line-height: 1;
-      }
-      .sheet-top button:hover {
-        color: var(--signal);
-      }
-      .field {
-        display: grid;
-        gap: 0.4rem;
-        padding: 0 1.4rem;
-        margin-top: 1.15rem;
-      }
-      .field label {
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--dim);
-      }
-      .field input,
-      .field textarea {
-        background: #0a101b;
-        border: 1px solid var(--line);
-        color: var(--ink);
-        padding: 0.7rem 0.8rem;
-        font-family: var(--body);
-        font-size: 0.92rem;
-        width: 100%;
-        border-radius: 0;
-      }
-      .field textarea {
-        min-height: 92px;
-        resize: vertical;
-      }
-      .field input:focus,
-      .field textarea:focus {
-        outline: none;
-        border-color: var(--signal);
-      }
-      .field .hint {
-        font-family: var(--mono);
-        font-size: 0.64rem;
-        color: var(--dim);
-      }
-      .sheet-actions {
-        padding: 1.5rem 1.4rem 2rem;
-        display: grid;
-        gap: 0.7rem;
-      }
-      .sheet-actions .row {
-        display: flex;
-        gap: 0.7rem;
-      }
-      .sheet-actions .row .btn {
-        flex: 1;
-        justify-content: center;
-      }
-      .status {
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        color: var(--amber);
-        letter-spacing: 0.06em;
-        padding: 0 1.4rem;
-        min-height: 1.2em;
       }
 
       /* reveal */
@@ -1540,51 +1382,6 @@
       </section>
     </main>
 
-    <!-- PROJECT EDITOR -->
-    <div class="scrim" id="scrim"></div>
-    <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Add project">
-      <div class="sheet-top">
-        <strong id="sheetTitle">Add a project</strong>
-        <button type="button" id="closeSheet" aria-label="Close">×</button>
-      </div>
-      <div class="field">
-        <label for="f-title">Project name</label>
-        <input id="f-title" placeholder="Fleet Telemetry Console" />
-      </div>
-      <div class="field">
-        <label for="f-year">Year or timeframe</label>
-        <input id="f-year" placeholder="2025" />
-      </div>
-      <div class="field">
-        <label for="f-desc">What it does</label>
-        <textarea
-          id="f-desc"
-          placeholder="One or two lines. Lead with the result, not the tech."
-        ></textarea>
-      </div>
-      <div class="field">
-        <label for="f-tags">Tech used</label>
-        <input id="f-tags" placeholder="Angular, Node.js, MongoDB" />
-        <span class="hint">Separate with commas</span>
-      </div>
-      <div class="field">
-        <label for="f-link">Link</label>
-        <input id="f-link" placeholder="https://github.com/..." />
-        <span class="hint">Optional — repo, demo, or case study</span>
-      </div>
-      <div class="sheet-actions">
-        <button class="btn solid" id="saveProj" style="justify-content: center">
-          Save project
-        </button>
-        <div class="row">
-          <button class="btn" id="exportProj">Export JSON</button>
-          <button class="btn" id="importProj">Import JSON</button>
-        </div>
-      </div>
-      <p class="status" id="status"></p>
-      <input type="file" id="fileIn" accept="application/json" hidden />
-    </aside>
-
     <script>
       /* ============================================================
    1. YOUR PHOTO — paste an image URL or a local file name here.
@@ -1765,14 +1562,68 @@
       decode($("#nm1"), "SARVESH", 0);
       decode($("#nm2"), "KARGUTKAR", 14);
 
-      /* ---- scope ---- */
+      /* ---- scope: live telemetry, one fresh sample every 10s ---- */
       (() => {
         const cv = $("#scope"),
           ctx = cv.getContext("2d");
+        const STEP_MS = 2000; // new data point every 10 seconds
+        const N = 26; // points held on screen
+
+        /* a mean-reverting random walk — drifts, wanders, occasionally
+           spikes, but never runs away. reads like real sensor data. */
+        function series(base, spread, inertia) {
+          let v = base,
+            vel = 0;
+          return {
+            base,
+            spread,
+            next() {
+              const pull = (base - v) * 0.06; // mean reversion
+              const kick = (Math.random() - 0.5) * spread * 0.5;
+              vel = vel * inertia + pull + kick;
+              v += vel;
+              if (Math.random() < 0.06) v += (Math.random() - 0.5) * spread; // rare event
+              v = Math.max(
+                base - spread * 1.6,
+                Math.min(base + spread * 1.6, v),
+              );
+              return v;
+            },
+          };
+        }
+
+        const chans = [
+          {
+            gen: series(0.52, 0.16, 0.55),
+            col: "rgba(124,92,255,.45)",
+            dotCol: "rgba(124,92,255,.75)",
+            dot: 1.8,
+            fill: null,
+            lw: 1,
+            data: [],
+          },
+          {
+            gen: series(0.5, 0.22, 0.62),
+            col: "rgba(78,242,198,.95)",
+            dotCol: "rgba(78,242,198,1)",
+            dot: 2.2,
+            fill: "rgba(78,242,198,.10)",
+            lw: 1.7,
+            data: [],
+          },
+        ];
+
+        // prime the history so the chart opens with a plausible past
+        chans.forEach((c) => {
+          for (let i = 0; i < N + 1; i++) c.data.push(c.gen.next());
+        });
+
         let w = 0,
           h = 0,
-          t = 0,
-          raf;
+          raf,
+          last = performance.now(),
+          phase = 0; // 0..1 progress toward the next sample
+
         const resize = () => {
           const r = cv.getBoundingClientRect(),
             dpr = window.devicePixelRatio || 1;
@@ -1782,14 +1633,72 @@
           cv.height = h * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
-        const draw = () => {
+
+        const pad = 10;
+        const yOf = (v) => h - pad - v * (h - pad * 2);
+
+        /* catmull-rom spline — smooth, but passes exactly through every
+           sample, so the plotted dots sit on the line and not beside it */
+        function path(c, dx, gap) {
+          const pts = c.data.map((v, i) => [i * gap - dx, yOf(v)]);
+          const n = pts.length;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 0; i < n - 1; i++) {
+            const p0 = pts[i > 0 ? i - 1 : 0],
+              p1 = pts[i],
+              p2 = pts[i + 1],
+              p3 = pts[i + 2 < n ? i + 2 : n - 1];
+            ctx.bezierCurveTo(
+              p1[0] + (p2[0] - p0[0]) / 6,
+              p1[1] + (p2[1] - p0[1]) / 6,
+              p2[0] - (p3[0] - p1[0]) / 6,
+              p2[1] - (p3[1] - p1[1]) / 6,
+              p2[0],
+              p2[1],
+            );
+          }
+          return pts;
+        }
+
+        /* every sample gets a marker, so the 10s cadence is visible */
+        function dots(pts, fill, r) {
+          for (let i = 0; i < pts.length; i++) {
+            const [x, y] = pts[i];
+            if (x < -4 || x > w + 4) continue;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+        }
+
+        const draw = (now) => {
+          const dt = now - last;
+          last = now;
+          phase += dt / STEP_MS;
+          while (phase >= 1) {
+            phase -= 1;
+            chans.forEach((c) => {
+              c.data.push(c.gen.next());
+              c.data.shift();
+            });
+          }
+
           ctx.clearRect(0, 0, w, h);
+
+          const gap = w / (N - 1);
+          const dx = gap * phase; // continuous scroll between samples
+
+          // grid drifts with the trace so motion reads as time passing
           ctx.strokeStyle = "rgba(29,42,62,.55)";
           ctx.lineWidth = 1;
-          for (let x = 0; x < w; x += 34) {
+          const gx = 34,
+            off = (dx * (gx / gap)) % gx;
+          for (let x = -off; x < w + gx; x += gx) {
             ctx.beginPath();
-            ctx.moveTo(x + 0.5, 0);
-            ctx.lineTo(x + 0.5, h);
+            ctx.moveTo(Math.round(x) + 0.5, 0);
+            ctx.lineTo(Math.round(x) + 0.5, h);
             ctx.stroke();
           }
           for (let y = 0; y < h; y += 33) {
@@ -1798,32 +1707,54 @@
             ctx.lineTo(w, y + 0.5);
             ctx.stroke();
           }
-          const trace = (amp, speed, col, lw) => {
-            ctx.beginPath();
-            for (let x = 0; x <= w; x += 2) {
-              const p = (x / w) * 9 + t * speed;
-              const y =
-                h / 2 +
-                Math.sin(p) * amp * Math.sin(p * 0.33 + t * 0.4) +
-                Math.sin(p * 3.1) * amp * 0.22;
-              x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+
+          chans.forEach((c) => {
+            const pts = path(c, dx, gap);
+            if (c.fill) {
+              ctx.save();
+              ctx.lineTo(pts[pts.length - 1][0], h);
+              ctx.lineTo(pts[0][0], h);
+              ctx.closePath();
+              ctx.fillStyle = c.fill;
+              ctx.fill();
+              ctx.restore();
+              path(c, dx, gap);
             }
-            ctx.strokeStyle = col;
-            ctx.lineWidth = lw;
+            ctx.strokeStyle = c.col;
+            ctx.lineWidth = c.lw;
+            ctx.lineJoin = "round";
             ctx.stroke();
-          };
-          trace(24, 0.0045, "rgba(124,92,255,.42)", 1);
-          trace(30, 0.0068, "rgba(78,242,198,.9)", 1.6);
-          t += 0.55;
+            // punch the marker out of the trace so it reads as a data point
+            ctx.save();
+            ctx.globalCompositeOperation = "destination-out";
+            dots(pts, "#000", c.dot + 1.1);
+            ctx.restore();
+            dots(pts, c.dotCol, c.dot);
+          });
+
+          // leading sample gets a halo — that's the freshest reading
+          const lead = chans[1];
+          const li = lead.data.length - 2;
+          const lx = li * gap - dx,
+            ly = yOf(lead.data[li]);
+          ctx.beginPath();
+          ctx.arc(lx, ly, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(78,242,198,.16)";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(lx, ly, 3, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(78,242,198,1)";
+          ctx.fill();
+
           raf = requestAnimationFrame(draw);
         };
+
         addEventListener("resize", resize);
         resize();
         if (reduced) {
-          t = 40;
-          draw();
+          draw(performance.now());
           cancelAnimationFrame(raf);
-        } else draw();
+        } else raf = requestAnimationFrame(draw);
       })();
 
       /* ---- packet feed ---- */
@@ -1861,7 +1792,7 @@
           while (feed.children.length > 6) feed.lastElementChild.remove();
         };
         for (let i = 0; i < 6; i++) push();
-        if (!reduced) setInterval(push, 3200);
+        if (!reduced) setInterval(push, 10000);
       })();
 
       /* ---- skills ---- */
@@ -1874,37 +1805,13 @@
       ).join("");
 
       /* ---- projects ---- */
-      const KEY = "portfolio:projects";
-      let projects = SEED_PROJECTS.slice();
-      let editingId = null;
-
-      async function load() {
-        try {
-          const r = await window.storage.get(KEY);
-          if (r && r.value) {
-            const parsed = JSON.parse(r.value);
-            if (Array.isArray(parsed) && parsed.length) projects = parsed;
-          }
-        } catch (e) {
-          /* no saved copy yet — seed list stands */
-        }
-        render();
-      }
-      async function save() {
-        try {
-          await window.storage.set(KEY, JSON.stringify(projects));
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
+      const projects = SEED_PROJECTS.slice();
 
       function render() {
         const grid = $("#projGrid");
-        grid.innerHTML =
-          projects
-            .map(
-              (p) => `
+        grid.innerHTML = projects
+          .map(
+            (p) => `
     <article class="card rev in">
       <span class="yr">${esc(p.year || "")}</span>
       <h4>${esc(p.title)}</h4>
@@ -1912,127 +1819,12 @@
       <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="card-foot">
         ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Open ↗</a>` : ""}
-        <button data-edit="${esc(p.id)}">Edit</button>
-        <button data-del="${esc(p.id)}">Remove</button>
       </div>
     </article>`,
-            )
-            .join("") +
-          `
-    <button class="card add rev in" id="addBtn">
-      <span class="plus">+</span>
-      <small>Add a project</small>
-    </button>`;
+          )
+          .join("");
         $("#projCount").textContent = `${projects.length} shipped`;
       }
-
-      /* ---- sheet ---- */
-      const sheet = $("#sheet"),
-        scrim = $("#scrim");
-      function openSheet(p) {
-        editingId = p ? p.id : null;
-        $("#sheetTitle").textContent = p ? "Edit project" : "Add a project";
-        $("#f-title").value = p ? p.title : "";
-        $("#f-year").value = p ? p.year : "";
-        $("#f-desc").value = p ? p.desc : "";
-        $("#f-tags").value = p ? (p.tags || []).join(", ") : "";
-        $("#f-link").value = p ? p.link : "";
-        $("#status").textContent = "";
-        sheet.dataset.open = "1";
-        scrim.dataset.open = "1";
-        sheet.setAttribute("aria-hidden", "false");
-        setTimeout(() => $("#f-title").focus(), 120);
-      }
-      function closeSheet() {
-        sheet.dataset.open = "0";
-        scrim.dataset.open = "0";
-        sheet.setAttribute("aria-hidden", "true");
-      }
-      $("#closeSheet").onclick = closeSheet;
-      scrim.onclick = closeSheet;
-      addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeSheet();
-      });
-
-      document.addEventListener("click", (e) => {
-        const add = e.target.closest("#addBtn");
-        const ed = e.target.closest("[data-edit]");
-        const del = e.target.closest("[data-del]");
-        if (add) openSheet(null);
-        if (ed) openSheet(projects.find((p) => p.id === ed.dataset.edit));
-        if (del) {
-          const p = projects.find((x) => x.id === del.dataset.del);
-          if (p && confirm(`Remove "${p.title}" from your portfolio?`)) {
-            projects = projects.filter((x) => x.id !== p.id);
-            save();
-            render();
-          }
-        }
-      });
-
-      $("#saveProj").onclick = async () => {
-        const title = $("#f-title").value.trim();
-        if (!title) {
-          $("#status").textContent = "A project needs a name.";
-          $("#f-title").focus();
-          return;
-        }
-        const data = {
-          id: editingId || "p" + Date.now(),
-          title,
-          year: $("#f-year").value.trim(),
-          desc: $("#f-desc").value.trim(),
-          tags: $("#f-tags")
-            .value.split(",")
-            .map((t) => t.trim())
-            .filter(Boolean),
-          link: $("#f-link").value.trim(),
-        };
-        if (editingId)
-          projects = projects.map((p) => (p.id === editingId ? data : p));
-        else projects.push(data);
-        render();
-        const ok = await save();
-        $("#status").textContent = ok
-          ? "Saved."
-          : "Saved for this session — use Export JSON to keep it.";
-        setTimeout(closeSheet, 700);
-      };
-
-      $("#exportProj").onclick = () => {
-        const blob = new Blob([JSON.stringify(projects, null, 2)], {
-          type: "application/json",
-        });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "projects.json";
-        a.click();
-        URL.revokeObjectURL(a.href);
-        $("#status").textContent =
-          "Exported projects.json — paste it into SEED_PROJECTS to ship it.";
-      };
-
-      $("#importProj").onclick = () => $("#fileIn").click();
-      $("#fileIn").onchange = (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        const fr = new FileReader();
-        fr.onload = async () => {
-          try {
-            const parsed = JSON.parse(fr.result);
-            if (!Array.isArray(parsed)) throw new Error("not a list");
-            projects = parsed;
-            render();
-            await save();
-            $("#status").textContent = `Loaded ${parsed.length} projects.`;
-          } catch (err) {
-            $("#status").textContent =
-              "That file isn't a project list. Expected JSON from Export.";
-          }
-        };
-        fr.readAsText(f);
-        e.target.value = "";
-      };
 
       /* ---- copy email ---- */
       $("#copyMail").onclick = async (e) => {
@@ -2078,7 +1870,7 @@
         if (el) spy.observe(el);
       });
 
-      load();
+      render();
     </script>
   </body>
 </html>
